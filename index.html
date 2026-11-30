@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-sky="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utah Runway — a free week inside Utah tech, February 1–6, 2027</title>
+<meta name="description" content="Utah Runway brings ambitious students and builders to Utah for a free week, February 1–6, 2027: tour fast-growing startups, sit down with founders and investors, and meet students building on Utah campuses. We fly you in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M2 23 13 3l11 20" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 10v3m0 3v3m0 3v1" stroke="#ff5a1f" stroke-width="2.2"/></svg>
+      Utah Runway
+    </a>
+    <nav class="nav__links">
+      <a href="#week">The week</a>
+      <a href="#who">Who it's for</a>
+      <a href="#utah">Host a visit</a>
+      <a href="partners.html">Partners</a>
+    </nav>
+    <a class="btn btn--sm" data-link="apply">Apply</a>
+  </div>
+</header>
+
+<main>
+  <!-- Scroll story: one pinned scene, five beats of copy. data-a/data-b are the progress range (0..1) each beat is visible for. -->
+  <section class="story" data-story>
+    <div class="story__stage">
+      <canvas data-scene="story" aria-hidden="true"></canvas>
+
+      <div class="beat beat--hero" data-a="-1" data-b="0.085">
+        <span class="eyebrow">February 1&ndash;6, 2027 &middot; Utah</span>
+        <h1>A free week inside Utah tech.</h1>
+        <p class="lede">Utah Runway brings ambitious students and builders to Utah to tour startups, sit down with founders and investors, and meet each other. Not from here? We fly you in.</p>
+        <div class="actions">
+          <a class="btn" data-link="apply">Apply</a>
+          <a class="btn btn--ghost" href="#utah">I'm in Utah: host a visit</a>
+        </div>
+        <p class="hint" aria-hidden="true">&darr; Scroll to land the plane</p>
+      </div>
+
+      <div class="beat" data-a="0.1" data-b="0.2">
+        <span class="eyebrow">01 &middot; Getting here</span>
+        <h2>We fly you in.</h2>
+        <p class="lede">Builders from around the country, flights and a place to stay covered. Already live in Utah? Even easier: just show up.</p>
+      </div>
+
+      <div class="beat beat--chip" data-a="0.215" data-b="0.283">
+        <h2>Wheels down. Good morning, Utah.</h2>
+      </div>
+
+      <div class="beat" data-a="0.31" data-b="0.5">
+        <span class="eyebrow">02 &middot; The week</span>
+        <h2>We open the doors.</h2>
+        <p class="lede">Walk into Utah's fastest-growing startups. Sit down with founders and investors. Visit campuses and meet students who are building too.</p>
+      </div>
+
+      <div class="beat" data-a="0.52" data-b="0.72">
+        <span class="eyebrow">03 &middot; After</span>
+        <h2>You leave knowing people.</h2>
+        <p class="lede">Ask a builder where they'll move next and you hear SF, New York, Boston. We want Utah on that list, and we want you to have a friend here you can text.</p>
+        <div class="actions"><a class="btn" data-link="apply">Apply</a></div>
+      </div>
+
+      <div class="beat" data-a="0.76" data-b="2">
+        <span class="eyebrow">Already in Utah?</span>
+        <h2>Open a door.</h2>
+        <p class="lede">Founders, investors and campus groups: give these students an afternoon. An office tour, a coffee, a seat at dinner.</p>
+        <div class="actions"><a class="btn" href="#utah">Host a visit</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="week">
+    <div class="wrap">
+      <span class="eyebrow">The week &middot; Feb 1&ndash;6, 2027</span>
+      <h2>Six days. Four doors.</h2>
+      <div class="cards">
+        <article class="card">
+          <canvas data-icon="office" aria-hidden="true"></canvas>
+          <h3>Startups</h3>
+          <p>Tour Utah's fastest-growing companies and meet the people building them, at their desks.</p>
+        </article>
+        <article class="card">
+          <canvas data-icon="garage" aria-hidden="true"></canvas>
+          <h3>Founders</h3>
+          <p>Small sit-downs with local founders. Ask what they're working on and what they'd do in your seat.</p>
+        </article>
+        <article class="card">
+          <canvas data-icon="tower" aria-hidden="true"></canvas>
+          <h3>Investors</h3>
+          <p>Meet the people funding Utah companies and hear how they decide.</p>
+        </article>
+        <article class="card">
+          <canvas data-icon="campus" aria-hidden="true"></canvas>
+          <h3>Campuses</h3>
+          <p>Visit Utah campuses and meet students starting companies, running clubs and doing research.</p>
+        </article>
+      </div>
+      <p class="fine">Free to attend. Flights and a place to stay are covered for those travelling in.</p>
+    </div>
+  </section>
+
+  <section id="who" class="tint">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Who it's for</span>
+        <h2>Ambitious people who build things.</h2>
+      </div>
+      <div class="split__body">
+        <ul class="ticks">
+          <li><b>Any stage.</b> High school, college and grad students, and people on a gap year.</li>
+          <li><b>Anywhere.</b> Already in Utah, or flying in from across the country.</li>
+          <li><b>Building something.</b> A company, a project, research, a club. Show us what you've made.</li>
+        </ul>
+        <div class="actions"><a class="btn" data-link="apply">Apply</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap note">
+      <span class="eyebrow">Why this exists</span>
+      <blockquote>
+        <p>When I ask builders where they might move next, I hear SF, New York and Boston. I want Utah to come up in that conversation.</p>
+        <p>And when someone asks, &ldquo;Who do you know out there?&rdquo; I want them to have a friend they can text.</p>
+      </blockquote>
+      <p class="note__by">Mikey Wessman &middot; runs Utah Runway &middot; <a data-link="linkedin">Message on LinkedIn</a></p>
+    </div>
+  </section>
+
+  <div class="strip"><canvas data-scene="story" data-p="0.62" aria-hidden="true"></canvas></div>
+
+  <section id="utah" class="tint">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">For Utah founders, investors and campuses</span>
+        <h2>Meet them before they pick a city.</h2>
+        <p class="lede" style="margin-top:20px">A room of students who build, in your office for an afternoon. We're putting the February itinerary together now: who should they meet?</p>
+      </div>
+      <div class="split__body">
+        <ul class="ticks">
+          <li><b>Open your office for an afternoon.</b> A tour and a conversation with your team.</li>
+          <li><b>Take a coffee or a dinner.</b> A small sit-down with a few students.</li>
+          <li><b>Host on campus.</b> Clubs, labs and student founders showing what they're working on.</li>
+          <li><b>Sponsor a flight or a bed.</b> Help a student from out of state get here.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" data-link="partner">Host a visit</a>
+          <a class="btn btn--ghost" href="partners.html">Ways to partner</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Questions</span>
+        <h2>The short answers.</h2>
+      </div>
+      <div class="split__body faq">
+        <details open><summary>What does it cost?</summary><p>Nothing. If you're travelling in, your flight and a place to stay are covered.</p></details>
+        <details><summary>Who can apply?</summary><p>High school, college and grad students, and people on a gap year, who are building something. You can live in Utah or anywhere else in the country.</p></details>
+        <details><summary>When and where?</summary><p>February 1&ndash;6, 2027, in Utah.</p></details>
+        <details><summary>Which companies will we visit?</summary><p>We're confirming hosts now. They'll be listed on the <a href="partners.html">partners page</a> as they sign on.</p></details>
+        <details><summary>Who runs this?</summary><p>Utah Runway is run by Mikey Wessman. The fastest way to reach us is <a data-link="linkedin">LinkedIn</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos" class="tint" hidden>
+    <div class="wrap">
+      <span class="eyebrow">From the room</span>
+      <h2>What it looks like.</h2>
+      <div class="photos" data-photos="0"></div>
+    </div>
+  </section>
+
+  <section class="finale">
+    <canvas data-scene="story" data-p="0.9" data-mode="dusk" aria-hidden="true"></canvas>
+    <div class="wrap finale__copy">
+      <span class="eyebrow">February 1&ndash;6, 2027 &middot; Utah</span>
+      <h2>Your runway into Utah tech.</h2>
+      <p class="lede">One week. Free. Come meet the people building here.</p>
+      <div class="actions">
+        <a class="btn" data-link="apply">Apply</a>
+        <a class="btn btn--ghost" data-link="partner">Host a visit</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Utah Runway &middot; Connecting students and builders to Utah tech</span>
+    <span><a data-link="linkedin">LinkedIn</a> &nbsp;/&nbsp; <a href="partners.html">Partners</a></span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

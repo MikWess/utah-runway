@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-sky="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partners — Utah Runway</title>
+<meta name="description" content="The companies, firms and campus groups hosting student builders during Utah Runway, February 1–6, 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav nav--solid">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M2 23 13 3l11 20" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 10v3m0 3v3m0 3v1" stroke="#ff5a1f" stroke-width="2.2"/></svg>
+      Utah Runway
+    </a>
+    <nav class="nav__links">
+      <a href="./#week">The week</a>
+      <a href="./#who">Who it's for</a>
+      <a href="./#utah">Host a visit</a>
+      <a href="partners.html" aria-current="page">Partners</a>
+    </nav>
+    <a class="btn btn--sm" data-link="partner">Host a visit</a>
+  </div>
+</header>
+
+<main>
+  <section class="phero">
+    <canvas data-scene="story" data-p="0.9" aria-hidden="true"></canvas>
+    <div class="wrap phero__copy">
+      <span class="eyebrow">Partners &middot; Feb 1&ndash;6, 2027</span>
+      <h1>Open a door for a student builder.</h1>
+      <p class="lede">The week runs on partners: the people who put a student on a plane, hand them a key, host an afternoon at the office, or take the meeting.</p>
+      <div class="actions"><a class="btn" data-link="partner">Host a visit</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="pgroup">
+        <div><span class="eyebrow">Hosts</span><h3>Open doors</h3><p>Companies and founders hosting office visits, dinners and sit-downs.</p></div>
+        <div class="pgrid" data-partners="hosts"></div>
+      </div>
+      <div class="pgroup">
+        <div><span class="eyebrow">Capital</span><h3>Venture firms</h3><p>Investors meeting the students during the week.</p></div>
+        <div class="pgrid" data-partners="capital"></div>
+      </div>
+      <div class="pgroup">
+        <div><span class="eyebrow">Flights</span><h3>Getting them here</h3><p>Sponsor a seat and bring a student to Utah.</p></div>
+        <div class="pgrid" data-partners="flights"></div>
+      </div>
+      <div class="pgroup">
+        <div><span class="eyebrow">Housing</span><h3>A place to stay</h3><p>Where students flying in stay for the week.</p></div>
+        <div class="pgrid" data-partners="housing"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="finale">
+    <canvas data-scene="story" data-p="0.9" data-mode="dusk" aria-hidden="true"></canvas>
+    <div class="wrap finale__copy">
+      <h2>Meet them before everyone else does.</h2>
+      <p class="lede">A week with students who chose to spend it in Utah. Tell us how you'd like to be involved.</p>
+      <div class="actions">
+        <a class="btn" data-link="partner">Host a visit</a>
+        <a class="btn btn--ghost" href="./">Back to the week</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Utah Runway &middot; Connecting students and builders to Utah tech</span>
+    <span><a data-link="linkedin">LinkedIn</a> &nbsp;/&nbsp; <a href="./">Home</a></span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
