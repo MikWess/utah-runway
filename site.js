@@ -42,7 +42,7 @@
     grid.append(open);
   });
 
-  // Scroll story: scene.js reports progress; we fade the copy beats and flip night/day.
+  // Scroll story: scene.js reports progress; we fade the copy beats (the story is daylight throughout).
   const story = document.querySelector('[data-story]');
   if (story) {
     const root = document.documentElement, nav = document.querySelector('.nav');
@@ -57,7 +57,7 @@
         n.classList.toggle('on', o > 0.5);
       }
       const past = story.getBoundingClientRect().bottom < 70;
-      root.dataset.sky = p > 0.285 || past ? 'day' : 'night';
+      root.dataset.sky = 'day';
       nav.classList.toggle('nav--solid', past);
     };
     story.addEventListener('story', (e) => apply(e.detail));

@@ -3,7 +3,7 @@
    continuous tone, then reduced to two inks with an 8x8 ordered dither, so
    brightness becomes dot density. Sprites and accents are stamped on top in
    flat colour. The main scene is driven by scroll progress p (0..1):
-   night flight -> landing -> sunrise -> town -> friends -> hosts. */
+   morning flight -> landing -> town -> friends -> hosts. Daylight throughout; only the finale is dusk. */
 (() => {
   'use strict';
 
@@ -191,7 +191,7 @@
     const dusk = !!o.dusk;
     const portrait = H > W * 0.9;
     const gy = Math.floor(H * 0.8);
-    const s = dusk ? 0 : smooth(0.19, 0.3, p); // 0 = night, 1 = day
+    const s = dusk ? 0 : 1; // 0 = dusk (finale only), 1 = day. The story is daylight from the first frame.
     const day = s > 0.5, INK = day ? DARK : LIGHT, PAPER = day ? LIGHT : DARK;
     const amp = Math.min(H * 0.46, W * 0.5);
     const T0 = Math.max(W * 1.12, 300) | 0;
@@ -201,10 +201,9 @@
     const copyR = portrait ? W : W * 0.52, copyB = portrait ? gy - amp * 1.38 : gy * 0.76;
 
     const sunR = Math.min(H * 0.062, W * 0.09), sunX = W * (portrait ? 0.74 : 0.86);
-    const sunY = dusk ? gy - sunR * 0.2 : lerp(gy + sunR * 1.6, portrait ? gy - amp - sunR * 1.6 : H * 0.19, smooth(0.14, 0.46, p));
+    const sunY = dusk ? gy - sunR * 0.2 : lerp(portrait ? gy - amp - sunR * 0.2 : H * 0.44, portrait ? gy - amp - sunR * 1.6 : H * 0.19, smooth(0, 0.46, p));
     const glow = dusk ? 1 : smooth(0.07, 0.19, p) * (1 - s);
     const front = lerp(1.3, -0.35, s);
-    const moonR = Math.min(H * 0.062, W * 0.085), moonX = W * (portrait ? 0.8 : 0.87), moonY = portrait ? gy - amp * 1.22 : H * 0.2;
 
     // ridge profiles for this frame (three ranges, each scrolling at its own speed)
     const MG = 12;
@@ -227,7 +226,7 @@
       const f = tF[x], m = Math.round(tM[x + MG]), hh = tH[x];
       const lit = clamp(0.5 + (tM[x + MG + 5] - tM[x + MG - 5]) * 0.11), tall = (gy - m) / amp;
       const snowD = tall * amp * 0.2 * (0.45 + vn1((x + cM) * 0.09, 5));
-      const dx = x - sunX, mdx = x - moonX;
+      const dx = x - sunX;
       for (let y = 0; y < gy; y++) {
         let v;
         if (y >= hh) { // near hills: flat silhouette with a rim light
@@ -247,12 +246,7 @@
           if (d2 < 1 && !(dy > sunR * 0.1 && ((dy / (sunR * 0.17)) | 0) % 2 === 1)) { K[y * W + x] = ORANGE + 1; continue; }
           const gx = dx / (W * 0.2), gyy = (gy - y) / (amp * 0.9); let vn = glow * 0.62 * Math.exp(-(gx * gx + gyy * gyy)) * (portrait ? 1 : smooth(copyR, copyR + W * 0.08, x));
           if (sl < 0.6) {
-            const mdy = y - moonY, md = Math.sqrt(mdx * mdx + mdy * mdy);
-            if (md < moonR) {
-              const c1 = Math.hypot(mdx + moonR * 0.3, mdy + moonR * 0.25), c2 = Math.hypot(mdx - moonR * 0.35, mdy - moonR * 0.1), c3 = Math.hypot(mdx + moonR * 0.05, mdy - moonR * 0.5);
-              vn = md > moonR - 1.2 ? 1 : c1 < moonR * 0.28 || c2 < moonR * 0.2 || c3 < moonR * 0.16 ? 0.5 : 0.82 + (mdx / moonR) * 0.16;
-            } else if (md < moonR * 2.1) { const g = 1 - (md - moonR) / (moonR * 1.1); vn += 0.17 * g * g; }
-            else if (!(x < copyR && y < copyB) && y > H * 0.09) { const hs = h2(x + ((cam * 0.03) | 0), y); if (hs < 0.0022 && Math.sin(t * 2 + hs * 9000) > -0.5) vn = 1; }
+            if (!(x < copyR && y < copyB) && y > H * 0.09) { const hs = h2(x + ((cam * 0.03) | 0), y); if (hs < 0.0022 && Math.sin(t * 2 + hs * 9000) > -0.5) vn = 1; }
           }
           const vd = 1;
           v = lerp(vn, vd, sl);
@@ -264,8 +258,9 @@
     // distant valley lights along the near hills at night
     if (!day) for (let x = 0; x < W; x++) { const hs = h2(x + (cH | 0), 31); if (hs < 0.09) S.px(x, tH[x] + 2 + ((hs * 90) | 0) % 5, hs < 0.03 ? YELLOW : LIGHT); }
 
-    // clouds (day): outlined cartoon clouds, right of the copy
-    if (s > 0.9) {
+    // clouds (day): outlined cartoon clouds, right of the copy. On phones the hero copy fills the sky, so they wait for it to leave.
+    const skyLife = s > 0.9 && !(portrait && p < 0.09);
+    if (skyLife) {
       for (let i = 0; i < 3; i++) {
         const lo = portrait ? 0 : W * 0.58, span = W - lo + 60;
         const cx = lo + ((i * 0.37 * span + t * (1.2 + i * 0.5)) % span) - 30;
@@ -308,7 +303,7 @@
     }
 
     // daytime life: a couple of gulls, kept right of the copy
-    if (s > 0.9) {
+    if (skyLife) {
       for (let i = 0; i < 2; i++) {
         const lo = portrait ? 0 : W * 0.62, gx = lo + ((t * 9 * (1 + i * 0.25) + i * 97) % (W - lo + 30)) - 10;
         const yy = (portrait ? gy - amp * 1.25 : H * 0.34) + i * 13 + Math.sin(t + i) * 3;
