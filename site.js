@@ -64,7 +64,7 @@
     addEventListener('scroll', () => {
       if (window.__P != null) return;
       const r = story.getBoundingClientRect();
-      apply(Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))));
+      apply(Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))) * (+story.dataset.pmax || 1));
     }, { passive: true });
     apply(0);
 

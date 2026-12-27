@@ -111,7 +111,9 @@
     '    XX             XX     ',
   ];
 
-  const TOWN = [
+  // A page can override the town (labels, sizes) and switch off the door/host beats: window.RUNWAY_SCENE = { town: [...], doors: false }
+  const CFG = window.RUNWAY_SCENE || {};
+  const TOWN = CFG.town || [
     { x: 0, w: 60, h: 78, label: 'STARTUPS', kind: 'office' },
     { x: 72, w: 52, h: 44, label: 'FOUNDERS', kind: 'garage' },
     { x: 138, w: 46, h: 100, label: 'INVESTORS', kind: 'tower' },
@@ -183,21 +185,102 @@
     }
   }
 
+  /* ---------- Salt Lake City (the draft's opening) ---------- */
+
+  // State Capitol: wings, a columned portico, drum and dome. (x = left edge, by = ground line)
+  function capitol(S, x, by) {
+    S.box(x, by - 11, 46, 11, DARK, LIGHT);
+    for (let i = 3; i < 44; i += 3) if (i < 16 || i > 29) { S.px(x + i, by - 8, DARK); S.px(x + i, by - 5, DARK); }
+    S.box(x + 15, by - 15, 16, 15, DARK, LIGHT);
+    for (let i = 17; i < 30; i += 2) S.rect(x + i, by - 11, 1, 10, DARK);
+    S.rect(x + 13, by - 16, 20, 1, DARK); S.rect(x + 15, by - 18, 16, 2, DARK); S.rect(x + 17, by - 19, 12, 1, DARK);
+    S.box(x + 17, by - 25, 12, 7, DARK, LIGHT);
+    for (let i = 19; i < 28; i += 2) S.rect(x + i, by - 23, 1, 4, DARK);
+    for (let j = 0; j <= 7; j++) {
+      const half = Math.round(7 * Math.sqrt(1 - (j / 7.5) * (j / 7.5)));
+      S.rect(x + 23 - half, by - 26 - j, half * 2, 1, LIGHT); S.px(x + 23 - half - 1, by - 26 - j, DARK); S.px(x + 23 + half, by - 26 - j, DARK);
+    }
+    S.rect(x + 20, by - 33, 6, 1, DARK); S.box(x + 21, by - 37, 4, 4, DARK, LIGHT); S.rect(x + 22, by - 41, 2, 4, DARK);
+  }
+  // Temple: a long nave and three spires at each end, the middle one tallest.
+  function temple(S, x, by) {
+    S.box(x + 4, by - 15, 34, 15, DARK, LIGHT);
+    for (let i = 8; i < 36; i += 4) { S.rect(x + i, by - 12, 2, 4, DARK); S.rect(x + i, by - 6, 2, 4, DARK); }
+    const spire = (sx, h, gold) => {
+      S.box(sx, by - h, 6, h, DARK, LIGHT);
+      for (let yy = by - h + 3; yy < by - 3; yy += 5) S.rect(sx + 2, yy, 2, 3, DARK);
+      for (let j = 0; j < 7; j++) { const half = Math.max(0, 3 - Math.ceil(j / 2)); S.rect(sx + 3 - half, by - h - 1 - j, half * 2 || 1, 1, DARK); }
+      if (gold) { S.rect(sx + 2, by - h - 10, 2, 3, YELLOW); S.px(sx + 4, by - h - 10, YELLOW); }
+    };
+    spire(x, 22); spire(x + 12, 22); spire(x + 6, 30, true);
+    spire(x + 30, 20); spire(x + 42, 20); spire(x + 36, 27);
+  }
+  // Downtown: a back row of dark towers, a front row of pale ones, then the landmarks.
+  function skyline(S, W, gy, t, portrait) {
+    const base = gy - 9, x0 = Math.round(W * (portrait ? 0.02 : 0.42)), x1 = W - 2;
+    const cx = W * (portrait ? 0.6 : 0.74), spread = W * (portrait ? 0.24 : 0.12);
+    const capX = Math.round(W * (portrait ? 0.06 : 0.46)), temX = Math.round(W * (portrait ? 0.3 : 0.57));
+    const low = (x) => (x > capX - 6 && x < capX + 52) || (x > temX - 4 && x < temX + 52);
+    for (let row = 0; row < 2; row++) {
+      let x = x0 + row * 5, i = row * 100;
+      while (x < x1 - 6) {
+        const w = 7 + Math.floor(h2(i, 11) * (row ? 9 : 12)), c = Math.exp(-Math.pow((x + w / 2 - cx) / spread, 2));
+        let h = Math.round(6 + h2(i, 12) * 11 + c * (row ? 16 + h2(i, 13) * 26 : 30 + h2(i, 13) * 40));
+        if (low(x) || low(x + w)) h = Math.min(h, row ? 5 : 9);
+        const top = base - h;
+        if (row === 0) { // back row: solid ink, a few lit windows
+          S.rect(x, top, w, h, DARK);
+          for (let wy = top + 3; wy < base - 2; wy += 4) for (let wx = x + 2; wx < x + w - 1; wx += 3) if (h2(wx + i, wy) < 0.42) S.px(wx, wy, LIGHT);
+          if (h > 46) { S.rect(x + 2, top - 3, w - 4, 3, DARK); S.rect(x + (w >> 1), top - 11, 1, 8, DARK); if (Math.floor(t * 1.5 + i) % 2) S.rect(x + (w >> 1) - 1, top - 13, 2, 2, ORANGE); }
+        } else { // front row: paper with ink windows
+          S.box(x, top, w, h, DARK, LIGHT);
+          for (let wy = top + 3; wy < base - 2; wy += 4) for (let wx = x + 2; wx < x + w - 2; wx += 3) if (h2(wx + i, wy) < 0.82) { S.px(wx, wy, DARK); S.px(wx, wy + 1, DARK); }
+          if (h > 26 && h2(i, 14) < 0.6) S.box(x + 2, top - 3, w - 4, 4, DARK, LIGHT);
+          else if (h2(i, 15) < 0.3) S.rect(x + 1, top - 4, 1, 4, DARK);
+        }
+        x += w + (row ? Math.floor(h2(i, 16) * 5) : -1 + Math.floor(h2(i, 16) * 3)); i++;
+      }
+    }
+    // Capitol Hill, then the two landmarks in front of everything
+    for (let j = 0; j < 7; j++) { const half = Math.round(34 * Math.sqrt(1 - (j / 7) * (j / 7))); S.lum(capX + 23 - half, base - 1 - j, half * 2, 1, 0.34); }
+    capitol(S, capX, base - 6);
+    temple(S, temX, base);
+    // the airport end of the runway: control tower and a low terminal
+    if (!portrait) {
+      const ax = Math.round(W * 0.2);
+      S.box(ax, base - 7, 46, 7, DARK, LIGHT);
+      for (let i = 3; i < 44; i += 4) S.rect(ax + i, base - 5, 2, 3, DARK);
+      S.rect(ax - 12, base - 26, 4, 26, DARK); S.rect(ax - 11, base - 25, 2, 25, LIGHT);
+      S.box(ax - 15, base - 33, 10, 7, DARK, LIGHT); S.rect(ax - 14, base - 31, 8, 2, DARK);
+      S.rect(ax - 16, base - 34, 12, 1, DARK); S.rect(ax - 10, base - 39, 1, 5, DARK);
+      if (Math.floor(t * 1.5) % 2) S.rect(ax - 11, base - 41, 2, 2, ORANGE);
+    }
+    // the lake between the city and the runway: paper with drifting ripples
+    for (let y = base; y < gy; y++) {
+      const r = y - base, dir = r % 2 ? 1 : -1;
+      for (let x = 0; x < W; x++) {
+        const seg = Math.floor((x + dir * t * (3 + r)) / (5 + r));
+        const dense = Math.abs(x - cx) < spread * 1.6 ? 0.3 : 0.16;
+        S.K[y * W + x] = (r === 0 || h2(seg, r * 7 + 3) < dense ? DARK : LIGHT) + 1;
+      }
+    }
+  }
+
   /* ---------- the scene ---------- */
 
   function story(S, p, t, o) {
     const { W, H, L, K } = S;
     K.fill(0);
-    const dusk = !!o.dusk;
+    const dusk = !!o.dusk, city = !!o.city;
     const portrait = H > W * 0.9;
     const gy = Math.floor(H * 0.8);
     const s = dusk ? 0 : 1; // 0 = dusk (finale only), 1 = day. The story is daylight from the first frame.
     const day = s > 0.5, INK = day ? DARK : LIGHT, PAPER = day ? LIGHT : DARK;
     const amp = Math.min(H * 0.46, W * 0.5);
     const T0 = Math.max(W * 1.12, 300) | 0;
-    const stopX = Math.round(W * (portrait ? 0.66 : 0.7));
+    const stopX = Math.round(W * (city ? (portrait ? 0.5 : 0.56) : portrait ? 0.66 : 0.7));
     const camA = T0 - W * 0.42, camB = Math.max(camA, T0 + TOWN_W + 8 - W);
-    const cam = Math.round(camA * ease(clamp((p - 0.22) / 0.14)) + (camB - camA) * ease(clamp((p - 0.36) / 0.4)) + (portrait ? 0 : 46 * smooth(0.5, 0.95, p)));
+    const cam = city ? 0 : Math.round(camA * ease(clamp((p - 0.22) / 0.14)) + (camB - camA) * ease(clamp((p - 0.36) / 0.4)) + (portrait ? 0 : 46 * smooth(0.5, 0.95, p)));
     const copyR = portrait ? W : W * 0.52, copyB = portrait ? gy - amp * 1.38 : gy * 0.76;
 
     const sunR = Math.min(H * 0.062, W * 0.09), sunX = W * (portrait ? 0.74 : 0.86);
@@ -210,11 +293,13 @@
     const tF = S.tF && S.tF.length === W ? S.tF : (S.tF = new Int16Array(W));
     const tM = S.tM && S.tM.length === W + 2 * MG ? S.tM : (S.tM = new Float32Array(W + 2 * MG));
     const tH = S.tH && S.tH.length === W ? S.tH : (S.tH = new Int16Array(W));
-    const env = (x) => (portrait ? 1 : 0.2 + 0.8 * smooth(W * 0.4, W * 0.64, x));
+    // city opening: one long wall of mountains behind the skyline, the way the Wasatch sits behind Salt Lake
+    const env = (x) => (portrait ? 1 : city ? 0.26 + 0.74 * smooth(W * 0.3, W * 0.6, x) : 0.2 + 0.8 * smooth(W * 0.4, W * 0.64, x));
+    const fM = city ? 0.0062 : 0.011, pM = city ? 1.7 : 2.2, aM = city ? 1.05 : 1.25;
     const cF = cam * 0.06, cM = cam * 0.18, cH = cam * 0.5;
     for (let x = 0; x < W + 2 * MG; x++) {
       const xs = x - MG;
-      tM[x] = gy - (0.05 + Math.pow(peaks((xs + cM) * 0.011 + 3.1, 2, 4), 2.2) * 1.25) * amp * env(xs);
+      tM[x] = gy - (0.05 + Math.pow(peaks((xs + cM) * fM + 3.1, 2, 4), pM) * aM) * amp * env(xs);
     }
     for (let x = 0; x < W; x++) {
       tF[x] = gy - (0.1 + Math.pow(peaks((x + cF) * 0.007 + 9.7, 1, 3), 1.7) * 1.15) * amp * 0.8 * env(x);
@@ -258,6 +343,13 @@
     // distant valley lights along the near hills at night
     if (!day) for (let x = 0; x < W; x++) { const hs = h2(x + (cH | 0), 31); if (hs < 0.09) S.px(x, tH[x] + 2 + ((hs * 90) | 0) % 5, hs < 0.03 ? YELLOW : LIGHT); }
 
+    if (city) {
+      skyline(S, W, gy, t, portrait);
+      // the block U on the foothills
+      const ux = Math.round(W * (portrait ? 0.86 : 0.94)), uy = tH[Math.min(W - 1, ux)] + 5;
+      if (uy < gy - 16) { S.rect(ux, uy, 2, 6, LIGHT); S.rect(ux + 4, uy, 2, 6, LIGHT); S.rect(ux, uy + 5, 6, 2, LIGHT); }
+    }
+
     // clouds (day): outlined cartoon clouds, right of the copy. On phones the hero copy fills the sky, so they wait for it to leave.
     const skyLife = s > 0.9 && !(portrait && p < 0.09);
     if (skyLife) {
@@ -295,8 +387,8 @@
       for (let i = 0; i < 14; i++) S.px(x, gy - 1 - i, INK);
       S.rect(x + 1, gy - 14, 3, 4, ORANGE); S.rect(x + 4, gy - 14 + f, 3, 3, LIGHT); S.rect(x + 7, gy - 13 + f, 2, 2, ORANGE); }
     // crosswalk + lamp posts in town
-    for (let i = 0; i < 5; i++) S.rect(T0 + 126 + i * 4 - cam, roadY + 2, 2, roadH - 3, LIGHT);
-    for (const lx of [-14, 64, 130, 190, TOWN_W + 6]) {
+    if (!city) for (let i = 0; i < 5; i++) S.rect(T0 + 126 + i * 4 - cam, roadY + 2, 2, roadH - 3, LIGHT);
+    for (const lx of city ? [] : [-14, 64, 130, 190, TOWN_W + 6]) {
       const x = T0 + lx - cam;
       for (let i = 0; i < 20; i++) S.px(x, gy - i, INK);
       S.rect(x, gy - 21, 4, 1, INK); S.rect(x + 3, gy - 20, 2, 2, day ? INK : YELLOW);
@@ -315,15 +407,15 @@
     }
 
     // town
-    const busy = p > 0.44 && p < 0.5;
-    for (const b of TOWN) {
+    const busy = CFG.doors !== false && p > 0.44 && p < 0.5;
+    for (const b of city ? [] : TOWN) {
       const sx = T0 + b.x - cam;
       if (sx > W || sx + b.w + 8 < 0) continue;
       building(S, b, sx, gy, INK, PAPER, !day, { busy }, t);
     }
 
     // shuttle bus loops the town road by day
-    if (s > 0.9) {
+    if (s > 0.9 && !city) {
       const bxw = T0 - 80 + ((t * 16) % (TOWN_W + 220));
       S.sprite(BUS, bxw - cam, roadY + (roadH >> 1) - 9, { X: DARK, o: ORANGE, '-': LIGHT });
     }
@@ -335,7 +427,7 @@
       const u = (t * 0.07) % 1;
       plx = Math.round(lerp(-pw, W + 10, u)); ply = Math.round(lerp(gy - 30, H * 0.1, u * u)); air = true;
     } else {
-      const e = ease(clamp(p / 0.16));
+      const e = ease(clamp(p / (city ? 0.62 : 0.16)));
       const startX = W * (portrait ? 0.06 : 0.52), startY = portrait ? gy - amp * 1.02 : H * 0.13;
       plx = Math.round(lerp(startX, stopX - pw, e)) - cam;
       ply = Math.round(lerp(startY, landY, 1 - Math.pow(1 - e, 1.7)) + (p < 0.02 ? Math.sin(t * 1.6) * 1.5 : 0));
@@ -352,7 +444,18 @@
     const N = portrait ? 6 : 8, cols = [ORANGE, BLUE, YELLOW], feet = gy + 5;
     const doors = TOWN.map((b) => T0 + b.x + (b.w >> 1));
     const party = dusk || p > 0.56;
-    for (let i = 0; i < N; i++) {
+    // city opening: the group steps off beside the plane and waves
+    if (city) for (let i = 0; i < N; i++) {
+      const pi = 0.66 + i * 0.03;
+      if (p < pi) continue;
+      const slot = stopX + 8 + i * 11, wx = lerp(stopX - 8, slot, ease(clamp((p - pi) / 0.16))), sx = Math.round(wx);
+      const here = p >= 1, hop = here ? Math.round(Math.abs(Math.sin(t * 3.2 + i * 1.7)) * 2) : 0;
+      if (!here) { S.box(sx - 4, feet - 6, 4, 6, INK, cols[(i + 1) % 3]); S.px(sx - 1, feet - 7, INK); }
+      S.sprite(person(here ? ((Math.floor(t * 2.5) + i) % 2 ? 'wave' : 'up') : 'walk', here ? 0 : Math.floor(wx / 3) % 2), sx, feet - 13 - hop, { X: INK, '-': PAPER, c: cols[i % 3], b: INK });
+      if (here && Math.floor(t / 1.8) % N === i) S.bubble(CHAT[(Math.floor(t / 1.8) + i) % CHAT.length], sx + 4, feet - 15);
+      else if (!here && i === 1 && p < pi + 0.2) S.bubble('HI UTAH!', sx + 4, feet - 15);
+    }
+    for (let i = 0; i < (city ? 0 : N); i++) {
       const pi = 0.165 + i * 0.007;
       if (!dusk && (p < pi || busy)) continue;
       const slot = doors[i % 4] + (i < 4 ? -9 : 3), gather = T0 + 128 + (i - (N - 1) / 2) * 12;
@@ -367,7 +470,7 @@
       else if (!party && p > pi && p < pi + 0.06 && i === 1) S.bubble('HI UTAH!', sx + 4, feet - 15);
     }
     // hosts step out of each door and wave
-    if (dusk || p > 0.74) {
+    if (CFG.doors !== false && (dusk || p > 0.74)) {
       for (let j = 0; j < 4; j++) {
         const sx = doors[j] - 4 - cam + (j % 2 ? 9 : -12);
         if (sx < -10 || sx > W) continue;
@@ -408,15 +511,19 @@
     const kind = canvas.dataset.icon, clear = !!kind;
     const host = canvas.closest('[data-story]');
     const fixed = canvas.dataset.p != null ? +canvas.dataset.p : null;
-    const opts = { dusk: canvas.dataset.mode === 'dusk' };
+    const opts = { dusk: canvas.dataset.mode === 'dusk', city: canvas.dataset.scene === 'slc' };
+    const auto = +canvas.dataset.auto || 0;
+    let t0 = 0;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let img, out, visible = false, raf = 0, last = 0;
 
     function progress() {
+      if (auto) { if (still) return 1; if (!t0) t0 = performance.now(); return clamp((performance.now() - t0) / (auto * 1000)); }
       if (window.__P != null && host) return window.__P;
       if (fixed != null || !host) return fixed || 0;
       const r = host.getBoundingClientRect();
-      return clamp(-r.top / Math.max(1, r.height - innerHeight));
+      // data-pmax on the story lets a short page stop the timeline early (e.g. 0.6 ends once everyone has gathered in town)
+      return clamp(-r.top / Math.max(1, r.height - innerHeight)) * (+host.dataset.pmax || 1);
     }
 
     function draw(ms) {
