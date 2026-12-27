@@ -22,6 +22,16 @@
 .sechead { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 80px); align-items: end; }
 .sechead .eyebrow { margin-bottom: 16px; }
 
+/* who's applying: a row of school and program logos under "Who it's for" */
+.applying { margin-top: clamp(44px, 6vw, 72px); }
+.logos__label { font: 500 12px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.logos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.logos li { height: 92px; display: grid; place-items: center; padding: 18px; background: #fffdf8; border: 1.5px solid var(--line); border-radius: 14px; }
+.logos .logo--dark { background: #111216; border-color: #111216; }
+.logos img { max-height: 40px; max-width: 100%; object-fit: contain; }
+.logo__word { font: 700 26px/1 var(--sans, inherit); letter-spacing: -0.03em; color: #fff; }
+.logo__word i { font-style: normal; color: var(--orange); }
+
 /* itinerary: day tabs, then one big panel (photo | timeline) */
 .itin { margin-top: 40px; border: 1.5px solid #111216; border-radius: 22px; box-shadow: 0 6px 0 #111216; overflow: hidden; background: #fffdf8; }
 .daytabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1.5px solid #111216; }
@@ -93,6 +103,9 @@
   .hero .actions { margin-top: 18px; }
   .hero .btn--ghost { display: none; }
   .daypanel { grid-template-columns: 1fr; }
+  .logos { grid-template-columns: repeat(6, 1fr); }
+  .logos li { height: 76px; padding: 14px; grid-column: span 2; }
+  .logos li:nth-child(4) { grid-column: 2 / span 2; }
   .daypanel__photo { min-height: 0; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1.5px solid #111216; }
 }
 @media (max-width: 640px) {
