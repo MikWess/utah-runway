@@ -319,7 +319,7 @@
         } else if (y >= m) { // main range
           const d = y - m;
           v = d < snowD ? lerp(lerp(0.4, 0.8, s), lerp(0.92, 1, s), lit) : lerp(lerp(0.04, 0.3, s), lerp(0.26, 0.62, s), lit);
-          v += (vn2((x + cM) * 0.07, y * 0.13) - 0.5) * 0.14;
+          v += (vn2((x + cM) * 0.07, y * 0.13) - 0.5) * (city ? 0.10 : 0.14);
           const mm = d / (gy - m + 1);
           v = lerp(v, farL, mm * mm * 0.5);
         } else if (y >= f) { // far range, hazed out
