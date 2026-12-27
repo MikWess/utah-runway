@@ -13,7 +13,7 @@ window.RUNWAY = {
   // Add partners as they confirm. `logo` is optional (falls back to the name in type).
   // { name: 'Acme Ventures', url: 'https://…', logo: 'partners/acme.svg' }
   partners: {
-    housing: [],
+    housing: [{ name: 'University of Utah', url: 'https://www.utah.edu' }],
     flights: [],
     hosts: [],
     capital: [],
