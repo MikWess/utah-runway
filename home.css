@@ -25,7 +25,7 @@
 /* who's applying: a row of school and program logos under "Who it's for" */
 .applying { margin-top: clamp(44px, 6vw, 72px); }
 .logos__label { font: 500 12px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
-.logos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.logos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .logos li { height: 92px; display: grid; place-items: center; padding: 18px; background: #fffdf8; border: 1.5px solid var(--line); border-radius: 14px; }
 .logos .logo--dark { background: #111216; border-color: #111216; }
 .logos img { max-height: 40px; max-width: 100%; object-fit: contain; }
@@ -103,9 +103,8 @@
   .hero .actions { margin-top: 18px; }
   .hero .btn--ghost { display: none; }
   .daypanel { grid-template-columns: 1fr; }
-  .logos { grid-template-columns: repeat(6, 1fr); }
-  .logos li { height: 76px; padding: 14px; grid-column: span 2; }
-  .logos li:nth-child(4) { grid-column: 2 / span 2; }
+  .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .logos li { height: 76px; padding: 14px; }
   .daypanel__photo { min-height: 0; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1.5px solid #111216; }
 }
 @media (max-width: 640px) {
