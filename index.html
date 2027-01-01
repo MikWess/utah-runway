@@ -14,7 +14,7 @@
 </head>
 <body>
 
-<header class="nav" data-nav>
+<header class="nav nav--solid">
   <div class="wrap">
     <a class="brand" href="./">
       <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M2 23 13 3l11 20" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 10v3m0 3v3m0 3v1" stroke="#ff5a1f" stroke-width="2.2"/></svg>
@@ -31,7 +31,7 @@
 
 <main>
   <!-- Opening: a dithered Salt Lake City. The plane lands once, on its own, in about five seconds. -->
-  <section class="hero" data-hero>
+  <section class="hero">
     <canvas data-scene="slc" data-auto="5.5" aria-hidden="true"></canvas>
     <div class="wrap hero__copy">
       <span class="eyebrow">February 4&ndash;6, 2027 &middot; Salt Lake City</span>
@@ -198,12 +198,6 @@
 <script src="site.js"></script>
 <script src="scene.js"></script>
 <script>
-// Nav sits on the hero photo until you scroll past it.
-(() => {
-  const nav = document.querySelector('[data-nav]'), hero = document.querySelector('[data-hero]');
-  const set = () => nav.classList.toggle('nav--solid', hero.getBoundingClientRect().bottom < 70);
-  addEventListener('scroll', set, { passive: true }); set();
-})();
 // Itinerary: one day at a time.
 document.querySelectorAll('[data-itin]').forEach((itin) => {
   const tabs = [...itin.querySelectorAll('.daytab')], panels = [...itin.querySelectorAll('.daypanel')];

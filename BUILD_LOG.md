@@ -1,5 +1,9 @@
 # Build log
 
+## 2027-01-01
+
+Applied the existing solid navigation style on homepage load. Verified the header stayed at the top with the same background through the hero and back.
+
 ## 2026-12-30
 
 Added Y Combinator to the applicant logos. Checked the six entries, SVG markup and grid rules for six columns on desktop and three on smaller screens.
