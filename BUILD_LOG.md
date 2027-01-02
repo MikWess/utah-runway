@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+Rebuilt the partners page as a minimal sponsor page with its own stylesheet (partners.css): a short thesis, three offers, and a flights ask. Kept the partners.html address so existing links work. Checked desktop and mobile layout.
+
 Applied the existing solid navigation style on homepage load. Verified the header stayed at the top with the same background through the hero and back.
 
 ## 2026-12-30
