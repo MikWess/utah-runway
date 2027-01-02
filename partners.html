@@ -1,87 +1,58 @@
 <!doctype html>
-<html lang="en" data-sky="day">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Partners — Utah Runway</title>
-<meta name="description" content="The companies, firms and campus groups hosting student builders during Utah Runway (dates TBD).">
+<title>Sponsors — Utah Runway</title>
+<meta name="description" content="Sponsor Utah Runway, February 4–6, 2027. Meet the builders, host them, or help fly one in.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="partners.css">
 </head>
-<body>
+<body class="sponsor">
 
-<header class="nav nav--solid">
-  <div class="wrap">
-    <a class="brand" href="./">
-      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M2 23 13 3l11 20" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 10v3m0 3v3m0 3v1" stroke="#ff5a1f" stroke-width="2.2"/></svg>
-      Utah Runway
-    </a>
-    <nav class="nav__links">
-      <a href="./#days">The three days</a>
-      <a href="./#who">Who it's for</a>
-      <a href="partners.html" aria-current="page">Partners</a>
-    </nav>
-    <a class="btn btn--sm" data-link="partner">Host a visit</a>
-  </div>
-</header>
+<main class="sponsor__page">
+  <a class="sponsor__mark" href="./" aria-label="Utah Runway home">
+    <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M2 23 13 3l11 20" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 10v3m0 3v3m0 3v1" stroke="#ff5a1f" stroke-width="1.8"/></svg>
+    <span>Utah Runway</span>
+  </a>
 
-<main>
-  <section class="phero">
-    <canvas data-scene="story" data-p="0.9" aria-hidden="true"></canvas>
-    <div class="wrap phero__copy">
-      <span class="eyebrow">Partners &middot; Dates TBD</span>
-      <h1>Open a door for a student builder.</h1>
-      <p class="lede">The week runs on partners: the people who help bring a standout student out, donate housing, host an afternoon at the office, or take the meeting.</p>
-      <div class="actions"><a class="btn" data-link="partner">Host a visit</a></div>
-    </div>
-  </section>
+  <h1>Meet the builders before they pick a city.</h1>
+  <p class="sponsor__thesis">Ask young builders where they might move next and we hear San Francisco, New York or Boston. We think people build where they know people. On February 4&ndash;6 we're bringing up to thirty of them to Salt Lake City. Be someone they know here.</p>
 
-  <section>
-    <div class="wrap">
-      <div class="pgroup">
-        <div><span class="eyebrow">Hosts</span><h3>Open doors</h3><p>Companies and founders hosting office visits, dinners and sit-downs.</p></div>
-        <div class="pgrid" data-partners="hosts"></div>
-      </div>
-      <div class="pgroup">
-        <div><span class="eyebrow">Capital</span><h3>Venture firms</h3><p>Investors meeting the students during the week.</p></div>
-        <div class="pgrid" data-partners="capital"></div>
-      </div>
-      <div class="pgroup">
-        <div><span class="eyebrow">Flights</span><h3>Getting them here</h3><p>Sponsor a seat and bring a student to Utah.</p></div>
-        <div class="pgrid" data-partners="flights"></div>
-      </div>
-      <div class="pgroup">
-        <div><span class="eyebrow">Housing</span><h3>A place to stay</h3><p>Free donated dorms at the University of Utah for students flying in.</p></div>
-        <div class="pgrid" data-partners="housing"></div>
-      </div>
-    </div>
-  </section>
+  <h2>What we can do for you</h2>
+  <ul class="offers">
+    <li><h3>Introduce you</h3><p>Tell us who you want to meet. We'll connect you with the builders who fit.</p></li>
+    <li><h3>Bring them to you</h3><p>Host the group at your office, or put on an event of your own.</p></li>
+    <li><h3>Put you on the merch</h3><p>Your logo on the gear they wear that week and take home.</p></li>
+  </ul>
 
-  <section class="finale">
-    <canvas data-scene="story" data-p="0.9" data-mode="dusk" aria-hidden="true"></canvas>
-    <div class="wrap finale__copy">
-      <h2>Meet them before everyone else does.</h2>
-      <p class="lede">A week with students who chose to spend it in Utah. Tell us how you'd like to be involved.</p>
-      <div class="actions">
-        <a class="btn" data-link="partner">Host a visit</a>
-        <a class="btn btn--ghost" href="./">Back to the homepage</a>
-      </div>
-    </div>
-  </section>
+  <h2>What helps us most</h2>
+  <p class="sponsor__ask">Flights. Housing and dinners are covered, so a plane ticket can decide whether someone comes.</p>
+
+  <a class="btn" data-link="partner" href="https://www.linkedin.com/company/ut-runway/">Talk to us about sponsoring</a>
+  <p class="sponsor__with" data-confirmed hidden></p>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>Utah Runway &middot; Connecting students and builders to Utah tech</span>
-    <span><a data-link="linkedin">LinkedIn</a> &nbsp;/&nbsp; <a href="./">Home</a></span>
-  </div>
-</footer>
 
 <script src="data.js"></script>
 <script src="site.js"></script>
-<script src="scene.js"></script>
+<script>
+// Confirmed partners come from data.js, in one line. Nothing shows while the list is empty.
+(() => {
+  const all = Object.values(window.RUNWAY.partners).flat();
+  const line = document.querySelector('[data-confirmed]');
+  if (!all.length) return;
+  line.append('Already with us: ');
+  all.forEach((p, i) => {
+    const a = document.createElement('a');
+    a.textContent = p.name; a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+    line.append(i ? ', ' : '', a);
+  });
+  line.hidden = false;
+})();
+</script>
 </body>
 </html>
